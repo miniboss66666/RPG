@@ -3,14 +3,16 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
-import Home from "@/pages/Home";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
+      <Route path="/">
+        <div className="flex items-center justify-center min-h-screen">
+          <h1 className="text-4xl font-bold">New Project Template</h1>
+        </div>
+      </Route>
+      <Route>404 Page Not Found</Route>
     </Switch>
   );
 }

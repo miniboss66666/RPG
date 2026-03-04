@@ -1,32 +1,7 @@
-import { z } from 'zod';
-import { insertScoreSchema, scores } from './schema';
-
-export const errorSchemas = {
-  validation: z.object({
-    message: z.string(),
-    field: z.string().optional(),
-  }),
-};
+import { z } from "zod";
 
 export const api = {
-  scores: {
-    list: {
-      method: 'GET' as const,
-      path: '/api/scores' as const,
-      responses: {
-        200: z.array(z.custom<typeof scores.$inferSelect>()),
-      },
-    },
-    create: {
-      method: 'POST' as const,
-      path: '/api/scores' as const,
-      input: insertScoreSchema,
-      responses: {
-        201: z.custom<typeof scores.$inferSelect>(),
-        400: errorSchemas.validation,
-      },
-    },
-  },
+  // Define your API contract here
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {

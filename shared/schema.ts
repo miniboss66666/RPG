@@ -1,14 +1,12 @@
-import { pgTable, text, serial, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, serial } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const scores = pgTable("scores", {
+export const users = pgTable("users", {
   id: serial("id").primaryKey(),
-  playerName: text("player_name").notNull(),
-  score: integer("score").notNull(),
+  username: text("username").notNull().unique(),
 });
 
-export const insertScoreSchema = createInsertSchema(scores).omit({ id: true });
-
-export type InsertScore = z.infer<typeof insertScoreSchema>;
-export type Score = typeof scores.$inferSelect;
+export const insertUserSchema = createInsertSchema(users);
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;
